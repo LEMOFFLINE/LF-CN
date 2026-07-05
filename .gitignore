@@ -1,0 +1,20 @@
+node_modules/
+.next/
+.env
+.env.local
+.env.*.local
+.local-postgres/
+.local-server.*.log
+npm-debug.log*
+*.tsbuildinfo
+database-backup/
+portfolio-screenshots/
+scripts/output/
+BACKUP_INFO.txt
+next
+lingfeng-website@0.1.0
+
+# Product/user-uploaded assets should be stored outside Git.
+/public/LF-Profucts/
+/public/products/
+/public/hero-backup-*/

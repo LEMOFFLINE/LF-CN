@@ -1,0 +1,91 @@
+// Prisma Schema for Lingfeng Website
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  psw_hash  String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+  @@map("users")
+}
+
+model Product {
+  id               String   @id @default(uuid())
+  productId        String   @unique // 产品唯一标识，如 TSH-001
+  oldProductId     String?  // 旧版产品编号，方便旧产品查找和迁移
+
+  // 基本信息
+  name             String
+  description1     String
+  description2     String?
+  materials        Json?
+  price            Float
+  year             Int      // 产品推出年份
+
+  // 分类字段
+  category         String   // 分类代码，如 tshirt, polo, hoodie
+  series           String   // 系列名称，如 经典款, 商务款
+  tier             String   // 档次级别：economy, quality, premium
+
+  // 扩展信息（JSON）
+  specifications   Json?    // 规格参数
+  scenarios        Json?    // 应用场景
+  customization    Json?    // 定制服务
+
+  // 交易信息
+  moq              Int      // 最小起订量
+  deliveryTime     String?
+  inStock          Boolean  @default(true)
+
+  // 时间戳
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // 关联图片
+  images           ProductImage[]
+
+  @@index([category])
+  @@index([series])
+  @@index([tier])
+  @@index([year])
+  @@index([price])
+  @@map("products")
+}
+
+// 产品图片表（拆分后）
+model ProductImage {
+  id          String   @id @default(uuid())
+  productId   String   // 关联 Product.productId
+
+  // 图片类型：main=主图, showcase=展示图, color=颜色图
+  type        String
+  category    String?  // 颜色分类（当 type=color 时，如 "黑色", "白色"）
+  url         String   // 图片路径
+  alt         String?  // 图片描述/替代文本
+  sortOrder   Int      @default(0) // 排序，数字越小越靠前
+  isActive    Boolean  @default(true) // 是否启用
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // 关联产品
+  product     Product  @relation(fields: [productId], references: [productId], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([type])
+  @@index([isActive])
+  @@map("product_images")
+}

@@ -1,0 +1,99 @@
+:root {
+  /* 领峰服装品牌色彩系统 - 简约版 */
+
+  /* 按钮专用色 - 仅用于按钮和强调元素 */
+  --button-primary: #223a5c;
+  --button-primary-hover: #1a2d48;
+  --button-secondary: #374151;
+  --button-secondary-hover: #1f2937;
+
+  /* 铅灰色系 - 主要内容颜色 */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+
+  /* 语义化颜色 */
+  --background: #ffffff;
+  --foreground: #111827;
+  --border: #e5e7eb;
+  --input-border: #d1d5db;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+}
+
+/* 暗色主题 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --border: #1e293b;
+    --input-border: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+}
+
+/* 全局样式应用 */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* 按钮专用样式 - 仅用于按钮 */
+.btn-primary {
+  background-color: var(--button-primary);
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--button-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--button-secondary);
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--button-secondary-hover);
+}
+
+/* 链接样式 - 使用中性色 */
+a {
+  color: var(--gray-700);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--button-primary);
+}
+
+/* 边框样式 - 使用中性色 */
+.border-light {
+  border-color: var(--gray-200);
+}
+
+.border-medium {
+  border-color: var(--gray-300);
+}

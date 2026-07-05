@@ -1,0 +1,44 @@
+{
+  "name": "lingfeng-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "init-products": "ts-node scripts/convert-to-json.ts",
+    "migrate-db": "ts-node scripts/migrate-to-postgres.ts",
+    "test-db": "ts-node scripts/test-db.ts",
+    "import-all-products": "ts-node scripts/import-all-products.ts",
+    "create-admin": "ts-node scripts/create-admin.ts",
+    "add-image": "ts-node scripts/add-product-image.ts",
+    "create-folders": "ts-node scripts/create-product-folders.ts",
+    "test-automation": "ts-node scripts/test-automation.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.2.0",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "next": "16.2.9",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "prisma": "6.2.0",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}
